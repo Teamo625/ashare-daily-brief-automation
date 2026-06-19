@@ -32,11 +32,12 @@
 
 网页核验补充：
 
-- 旧 Codex Cloud 环境 `A股每日复盘飞书推送` 绑定仓库 `Teamo625/ashare-data-warehouse`，因此云端任务会被归类到本机「数据搜集和回测」项目。
-- 新 Codex Cloud 环境 `A股每日复盘飞书推送-独立仓库` 绑定仓库 `Teamo625/ashare-daily-brief-automation`，环境 ID 为 `6a34f3d64cc081919bec7aa802142fa7`。
+- 旧 Codex Cloud 环境已重命名为 `旧环境-数据仓库-勿用`，仍绑定仓库 `Teamo625/ashare-data-warehouse`，因此从旧环境发起的云端任务会被归类到本机「数据搜集和回测」项目。
+- 当前应使用的 Codex Cloud 环境为 `A股每日复盘飞书推送`，绑定仓库 `Teamo625/ashare-daily-brief-automation`，环境 ID 为 `6a34f3d64cc081919bec7aa802142fa7`。
 - 新环境镜像为 `universal`，工作目录为 `/workspace/ashare-daily-brief-automation`。
 - 新环境变量包含 `TUSHARE_TOKEN`、`FEISHU_WEBHOOK_URL`、`FEISHU_WEBHOOK_KEYWORD`。不要在文档、日志或提交中写出变量值。
 - 新环境已开启代理网络访问，HTTP 方法为所有方法，允许域名覆盖 Tushare、飞书、清华 PyPI、主要宏观官方源、交易所/公告源和 AI 产业链来源。
+- 已存在的历史任务卡片保留创建时的环境名称快照，不会因为环境重命名或换仓库自动迁移到新项目。
 
 旧环境云端 dry run 结果：
 
@@ -53,7 +54,7 @@
 1. 代码/脚本在 Git 仓库中，云端能 checkout。
 2. 云端环境安装 Python 与 `tushare`。
 3. 在云端环境变量中配置 `TUSHARE_TOKEN`、`FEISHU_WEBHOOK_URL` 或 `LARK_WEBHOOK_URL`、`FEISHU_WEBHOOK_KEYWORD`。不要依赖本机 `.secrets/feishu.env`。
-4. 开启 agent internet access，并允许检索所需域名或开放必要 GET/HEAD 请求；否则联网新闻/宏观检索无法在 agent 阶段完成。当前已额外允许 `api.tushare.pro`、`open.feishu.cn`、`pypi.tuna.tsinghua.edu.cn`，但还缺宏观/产业检索域名。
+4. 开启 agent internet access，并允许检索所需域名或开放必要 GET/HEAD 请求；否则联网新闻/宏观检索无法在 agent 阶段完成。当前新环境已额外允许 `api.tushare.pro`、`open.feishu.cn`、`pypi.tuna.tsinghua.edu.cn` 以及主要宏观/产业检索域名。
 5. 飞书 webhook 需要允许云端出口访问；推送是 POST，请不要只开放 GET/HEAD。
 6. 跑一次云端 dry run：只验证 Tushare、联网检索和飞书测试推送，不输出密钥。
 
