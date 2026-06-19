@@ -30,7 +30,15 @@
 
 这表示当前配置依赖本机 Codex app 和本机工作区。根据 Codex 手册，项目级自动化运行时，本机必须开机、Codex 必须运行、项目路径必须可用。Mac 睡眠不是可靠运行状态。
 
-网页核验补充：Codex Cloud 中确实存在环境 `A股每日复盘飞书推送`，仓库为 `Teamo625/ashare-data-warehouse`，镜像为 `universal`，环境变量包含 `TUSHARE_TOKEN`、`FEISHU_WEBHOOK_URL`、`FEISHU_WEBHOOK_KEYWORD`。云端 dry run 结果：
+网页核验补充：
+
+- 旧 Codex Cloud 环境 `A股每日复盘飞书推送` 绑定仓库 `Teamo625/ashare-data-warehouse`，因此云端任务会被归类到本机「数据搜集和回测」项目。
+- 新 Codex Cloud 环境 `A股每日复盘飞书推送-独立仓库` 绑定仓库 `Teamo625/ashare-daily-brief-automation`，环境 ID 为 `6a34f3d64cc081919bec7aa802142fa7`。
+- 新环境镜像为 `universal`，工作目录为 `/workspace/ashare-daily-brief-automation`。
+- 新环境变量包含 `TUSHARE_TOKEN`、`FEISHU_WEBHOOK_URL`、`FEISHU_WEBHOOK_KEYWORD`。不要在文档、日志或提交中写出变量值。
+- 新环境已开启代理网络访问，HTTP 方法为所有方法，允许域名覆盖 Tushare、飞书、清华 PyPI、主要宏观官方源、交易所/公告源和 AI 产业链来源。
+
+旧环境云端 dry run 结果：
 
 - Python、`tushare`、`pandas` 可用。
 - 飞书 webhook 测试消息发送成功。
